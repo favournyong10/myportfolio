@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   profile, photos, cvFile, reelUrl, about, services, cases, portfolioGallery,
-  captions, stats, process, tools,
+  captions, process, tools,
 } from './data.js'
 import { brandIcons } from './icons.jsx'
 
@@ -284,35 +284,6 @@ function Portfolio() {
   )
 }
 
-function Analytics() {
-  return (
-    <section className="analytics">
-      <div className="rail">
-        <div className="an-top">
-          <div>
-            <span className="cue">results</span>
-            <h2 className="h-lg" style={{ marginTop: 18 }}>What the content moved.</h2>
-          </div>
-          <p>Instagram insights across reach, engagement, growth and campaign performance.</p>
-        </div>
-        <div className="an-stats">
-          {stats.map((s, i) => (
-            <div className="an-stat" key={i}>
-              <div className="n">{s.n}</div>
-              <div className="l">{s.l}</div>
-            </div>
-          ))}
-        </div>
-        <div className="an-shots">
-          <Slot k="Insights" h="Reach &amp; impressions screenshot" ratio="r916" light />
-          <Slot k="Engagement" h="Engagement screenshot" ratio="r916" light />
-          <Slot k="Growth" h="Audience growth screenshot" ratio="r916" light />
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Process() {
   return (
     <section className="process" id="process">
@@ -436,7 +407,6 @@ export default function App() {
       <Services />
       <BrandShowcase />
       <Portfolio />
-      <Analytics />
       <Process />
       <Tools />
       <CV />
