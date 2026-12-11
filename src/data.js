@@ -66,12 +66,14 @@ export const cases = [
       'Developed promotional campaigns — including the 20% end-of-year sales campaign — and showcased products through creative reels and visual storytelling.',
     ],
     reels: [
-      'https://www.instagram.com/reel/DghihbNtE32/',
-      'https://www.instagram.com/reel/DgfIkD6tYuo/',
-      'https://www.instagram.com/reel/Df9bd3axZg0/',
-      'https://www.instagram.com/reel/Df7jIarRQo2/',
-      'https://www.instagram.com/reel/Df2ZAtiR8LB/',
+      { url: 'https://www.instagram.com/reel/DghihbNtE32/', type: 'Promotional' },
+      { url: 'https://www.instagram.com/reel/DgfIkD6tYuo/', type: 'Promotional' },
+      { url: 'https://www.instagram.com/reel/Df9bd3axZg0/', type: 'Promotional and UGC' },
+      { url: 'https://www.instagram.com/reel/Df7jIarRQo2/', type: 'Trend post' },
+      { url: 'https://www.instagram.com/reel/Df2ZAtiR8LB/', type: 'Talking head' },
     ],
+    // Drop campaign graphics in public/work and list them here, e.g. 'work/tifes-1.jpg'
+    graphics: [],
   },
   {
     index: '02',
@@ -84,27 +86,20 @@ export const cases = [
       'Developed seasonal marketing for Christmas and other celebrations, with promotional concepts that drove enquiries and conversions.',
     ],
     reels: [
-      'https://www.instagram.com/reel/DgsglH7O-Om/',
-      'https://www.instagram.com/reel/Dgh_WBHuH4T/',
-      'https://www.instagram.com/reel/DgE-ddBBOpN/',
+      { url: 'https://www.instagram.com/reel/DgsglH7O-Om/', type: 'UGC' },
+      { url: 'https://www.instagram.com/reel/Dgh_WBHuH4T/', type: 'UGC' },
+      { url: 'https://www.instagram.com/reel/DgE-ddBBOpN/', type: 'Promotional' },
     ],
+    // Drop campaign graphics in public/work and list them here, e.g. 'work/tifes-1.jpg'
+    graphics: [],
   },
 ]
 
-export const portfolioGallery = [
-  { kind: 'IG Post', ratio: 'ratio-45', img: '' },
-  { kind: 'Reel', ratio: 'ratio-45', img: '' },
-  { kind: 'Promo', ratio: 'ratio-45', img: '' },
-  { kind: 'Product', ratio: 'ratio-45', img: '' },
-  { kind: 'Festive', ratio: 'ratio-45', img: '' },
-  { kind: 'Design', ratio: 'ratio-45', img: '' },
-  { kind: 'Reel', ratio: 'ratio-45', img: '' },
-  { kind: 'Concept', ratio: 'ratio-45', img: '' },
-]
-
-export const captions = [
-  { text: 'Sample promotional caption — replace with one of your best-performing captions.', tag: 'Copywriting Sample' },
-  { text: 'Sample creative-direction note — replace with a short description of a content concept you directed.', tag: 'Creative Direction' },
+export const contentTypes = [
+  { t: 'Promotional', d: 'Product and sales content built to sell: launches, offers and seasonal campaigns.', brands: [0, 1] },
+  { t: 'UGC', d: 'Creator-style videos that feel like a real customer recommending the product.', brands: [0, 1] },
+  { t: 'Trend posts', d: 'Trending formats and sounds adapted so the brand shows up where people already are.', brands: [0] },
+  { t: 'Talking head', d: 'Face-to-camera videos that explain, recommend and build trust.', brands: [0] },
 ]
 
 export const stats = [

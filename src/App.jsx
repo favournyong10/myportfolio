@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
-  profile, photos, cvFile, reelUrl, about, services, cases, portfolioGallery,
-  captions, process, tools,
+  profile, photos, cvFile, reelUrl, about, services, cases, contentTypes,
+  process, tools,
 } from './data.js'
 import { brandIcons } from './icons.jsx'
 
@@ -165,8 +165,7 @@ function Services() {
   )
 }
 
-function BrandShowcase() {
-  const [active, setActive] = useState(0)
+function BrandShowcase({ active, setActive }) {
   const tabs = useRef([])
   const touch = useRef(null)
   const go = (n) => setActive((n + cases.length) % cases.length)
@@ -243,7 +242,20 @@ function BrandShowcase() {
                 <div className="case-reels">
                   <div className="case-sub">Selected reels</div>
                   <div className="reel-grid">
-                    {c.reels.map((u, k) => <ReelEmbed key={k} url={u} />)}
+                    {c.reels.map((r, k) => (
+                      <figure className="reel-item" key={k}>
+                        <ReelEmbed url={r.url} />
+                        <figcaption>{r.type}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+                <div className="case-reels">
+                  <div className="case-sub">Graphics</div>
+                  <div className="gfx-grid">
+                    {(c.graphics.length ? c.graphics : [0, 1, 2, 3]).map((g, k) => (
+                      <Slot key={k} k="Campaign graphic" h={`Add to public/work for ${c.name}`} ratio="r45" img={c.graphics.length ? g : ''} />
+                    ))}
                   </div>
                 </div>
               </div>
@@ -255,28 +267,32 @@ function BrandShowcase() {
   )
 }
 
-function Portfolio() {
+function Portfolio({ setActive }) {
+  const pick = (i) => {
+    setActive(i)
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
+  }
   return (
     <section className="portfolio">
       <div className="rail">
         <div className="pf-head">
           <div>
-            <span className="cue">the work</span>
-            <h2 className="h-lg" style={{ marginTop: 18 }}>Selected posts, reels &amp; campaigns.</h2>
+            <span className="cue">the range</span>
+            <h2 className="h-lg" style={{ marginTop: 18 }}>Four kinds of content, one voice.</h2>
           </div>
-          <p>Promotional design, product marketing and seasonal campaign creatives.</p>
+          <p>Each format does a different job for the brand. Jump to where it shows up.</p>
         </div>
-        <div className="pf-grid">
-          {portfolioGallery.slice(0, 6).map((g, i) => (
-            <Slot key={i} k={g.kind} h="Add to /public/work" ratio="" img={g.img} className={['g1','g2','g3','g4','g5','g6'][i]} />
-          ))}
-        </div>
-        <div className="pf-captions">
-          {captions.map((c, i) => (
-            <figure className="cap" key={i}>
-              <p>&ldquo;{c.text}&rdquo;</p>
-              <figcaption className="lbl">{c.tag}</figcaption>
-            </figure>
+        <div className="pf-types">
+          {contentTypes.map((c) => (
+            <div className="pf-type" key={c.t}>
+              <h3>{c.t}</h3>
+              <p>{c.d}</p>
+              <div className="pf-links">
+                {c.brands.map((i) => (
+                  <button key={i} onClick={() => pick(i)}>See it in {cases[i].name}</button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -399,14 +415,15 @@ function Contact() {
 }
 
 export default function App() {
+  const [brand, setBrand] = useState(0)
   return (
     <>
       <Nav />
       <Hero />
       <About />
       <Services />
-      <BrandShowcase />
-      <Portfolio />
+      <BrandShowcase active={brand} setActive={setBrand} />
+      <Portfolio setActive={setBrand} />
       <Process />
       <Tools />
       <CV />
