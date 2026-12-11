@@ -96,10 +96,10 @@ export const cases = [
 ]
 
 export const contentTypes = [
-  { t: 'Promotional', d: 'Product and sales content built to sell: launches, offers and seasonal campaigns.', brands: [0, 1] },
-  { t: 'UGC', d: 'Creator-style videos that feel like a real customer recommending the product.', brands: [0, 1] },
-  { t: 'Trend posts', d: 'Trending formats and sounds adapted so the brand shows up where people already are.', brands: [0] },
-  { t: 'Talking head', d: 'Face-to-camera videos that explain, recommend and build trust.', brands: [0] },
+  { t: 'Promotional', m: 'Promotional', d: 'Product and sales content built to sell: launches, offers and seasonal campaigns.', brands: [0, 1] },
+  { t: 'UGC', m: 'UGC', d: 'Creator-style videos that feel like a real customer recommending the product.', brands: [0, 1] },
+  { t: 'Trend posts', m: 'Trend', d: 'Trending formats and sounds adapted so the brand shows up where people already are.', brands: [0] },
+  { t: 'Talking head', m: 'Talking head', d: 'Face-to-camera videos that explain, recommend and build trust.', brands: [0] },
 ]
 
 export const stats = [

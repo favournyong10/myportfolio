@@ -165,7 +165,7 @@ function Services() {
   )
 }
 
-function BrandShowcase({ active, setActive }) {
+function BrandShowcase({ active, setActive, focus }) {
   const tabs = useRef([])
   const touch = useRef(null)
   const go = (n) => setActive((n + cases.length) % cases.length)
@@ -243,7 +243,11 @@ function BrandShowcase({ active, setActive }) {
                   <div className="case-sub">Selected reels</div>
                   <div className="reel-grid">
                     {c.reels.map((r, k) => (
-                      <figure className="reel-item" key={k}>
+                      <figure
+                        className={`reel-item ${focus && focus.brand === i && r.type.includes(focus.match) ? 'glow' : ''}`}
+                        id={`reel-${i}-${k}`}
+                        key={k}
+                      >
                         <ReelEmbed url={r.url} />
                         <figcaption>{r.type}</figcaption>
                       </figure>
@@ -267,11 +271,7 @@ function BrandShowcase({ active, setActive }) {
   )
 }
 
-function Portfolio({ setActive }) {
-  const pick = (i) => {
-    setActive(i)
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-  }
+function Portfolio({ pick }) {
   return (
     <section className="portfolio">
       <div className="rail">
@@ -289,7 +289,7 @@ function Portfolio({ setActive }) {
               <p>{c.d}</p>
               <div className="pf-links">
                 {c.brands.map((i) => (
-                  <button key={i} onClick={() => pick(i)}>See it in {cases[i].name}</button>
+                  <button key={i} onClick={() => pick(i, c.m)}>See it in {cases[i].name}</button>
                 ))}
               </div>
             </div>
@@ -416,14 +416,31 @@ function Contact() {
 
 export default function App() {
   const [brand, setBrand] = useState(0)
+  const [focus, setFocus] = useState(null)
+  const timer = useRef(null)
+  // Jump to a brand's reels and light up the ones of a given type.
+  const pick = (i, match) => {
+    clearTimeout(timer.current)
+    const switching = i !== brand
+    setBrand(i)
+    setFocus(null)
+    const go = () => {
+      const k = cases[i].reels.findIndex((r) => r.type.includes(match))
+      const el = document.getElementById(`reel-${i}-${k}`)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      setFocus({ brand: i, match })
+      timer.current = setTimeout(() => setFocus(null), 6000)
+    }
+    setTimeout(go, switching ? 650 : 60)
+  }
   return (
     <>
       <Nav />
       <Hero />
       <About />
       <Services />
-      <BrandShowcase active={brand} setActive={setBrand} />
-      <Portfolio setActive={setBrand} />
+      <BrandShowcase active={brand} setActive={setBrand} focus={focus} />
+      <Portfolio pick={pick} />
       <Process />
       <Tools />
       <CV />
